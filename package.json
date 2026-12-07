@@ -14,8 +14,8 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
-    "turbo": "2.11.11",
+    "@biomejs/biome": "2.6.10",
+    "turbo": "2.11.13",
     "typescript": "7.0.2"
   },
   "pnpm": {
