@@ -126,7 +126,7 @@ services:
       retries: 3
 
   postgres:
-    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
     restart: unless-stopped
     environment:
       POSTGRES_USER: dueproof
@@ -169,7 +169,7 @@ services:
 
   # Nightly database dump + files archive, verified after each run (03 §14).
   backup:
-    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
     restart: unless-stopped
     depends_on:
       postgres: { condition: service_healthy }
@@ -219,7 +219,7 @@ services:
   # Runs once per `up`: dumps the database before the app migrates it, if
   # there is anything to dump (skipped on a fresh install).
   pre-upgrade-backup:
-    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
     restart: "no"
     depends_on:
       postgres: { condition: service_healthy }
@@ -230,7 +230,7 @@ services:
 
   # Restore a backup: see docs/backup-and-restore.md. Not started by `up`.
   restore:
-    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
     profiles: [restore]
     restart: "no"
     depends_on:
