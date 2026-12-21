@@ -51,7 +51,7 @@ heavy = [
     # (see Dockerfile): the CUDA build is gigabytes, and NVIDIA's proprietary
     # libraries, that the engine never uses. Keep this equal to the version in
     # uv.lock and in the CPU installs.
-    "torch==2.15.0",
+    "torch==2.16.0",
     # <5: IndicTransToolkit needs transformers.tokenization_utils.PreTrainedTokenizerBase.
     # 4.57.6 has advisories with no 4.x fix (PYSEC-2025-217, PYSEC-2026-2288,
     # -2289, -2290, -3929, -4174). None is reachable here: no Trainer, no
